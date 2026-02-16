@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - University LMS</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <h1 class="logo">University LMS</h1>
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle" title="Toggle Theme">🌙</button>
+                <span class="user-name" id="userName">User</span>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <nav class="nav-menu">
+            <a href="dashboard.html" class="nav-item" data-page="dashboard">
+                <span class="icon">📊</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="courses.html" class="nav-item" data-page="courses">
+                <span class="icon">📚</span>
+                <span>Courses</span>
+            </a>
+            <a href="assignments.html" class="nav-item" data-page="assignments">
+                <span class="icon">✏️</span>
+                <span>Assignments</span>
+            </a>
+            <a href="profile.html" class="nav-item active" data-page="profile">
+                <span class="icon">👤</span>
+                <span>Profile</span>
+            </a>
+            <hr class="nav-divider">
+            <a href="index.html" class="nav-item logout-btn" id="logoutBtn">
+                <span class="icon">🚪</span>
+                <span>Logout</span>
+            </a>
+        </nav>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h2>My Profile</h2>
+                <p>Update your profile information</p>
+            </div>
+            
+            <!-- Profile Card -->
+            <div class="profile-card">
+                <div class="profile-header">
+                    <h3 id="viewUsername">John Doe</h3>
+                    <button class="btn btn-secondary" id="editProfileBtn">Edit Profile</button>
+                </div>
+                
+                <!-- View Mode -->
+                <div id="viewMode" class="profile-section">
+                    <div class="profile-info">
+                        <div class="info-item">
+                            <span class="label">Email:</span>
+                            <span class="value" id="viewEmail">john@university.edu</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Student ID:</span>
+                            <span class="value" id="viewStudentId">STU-001234</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Department:</span>
+                            <span class="value" id="viewDepartment">Computer Science</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Year:</span>
+                            <span class="value" id="viewYear">2nd Year</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Edit Mode -->
+                <form id="editMode" class="profile-section hidden">
+                    <div class="form-group">
+                        <label for="editUsername">Full Name</label>
+                        <input type="text" id="editUsername" placeholder="Enter your full name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editEmail">Email</label>
+                        <input type="email" id="editEmail" placeholder="Enter your email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editDepartment">Department</label>
+                        <input type="text" id="editDepartment" placeholder="Enter your department">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editYear">Year</label>
+                        <select id="editYear">
+                            <option value="1st Year">1st Year</option>
+                            <option value="2nd Year">2nd Year</option>
+                            <option value="3rd Year">3rd Year</option>
+                            <option value="4th Year">4th Year</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                        <button type="button" class="btn btn-secondary" id="cancelEditBtn">Cancel</button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Alert Container -->
+            <div id="alertContainer" class="alert-container"></div>
+        </div>
+    </main>
+    
+    <script src="js/theme.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>
